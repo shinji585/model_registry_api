@@ -1,8 +1,10 @@
 from fastapi import FastAPI
+from routes.router import deploy_model
 
 
 app = FastAPI()
 
-@app.get("/")
-async def main() -> dict:
-    return {"message": "Hello from model-registry-api!"}
+
+# agregamos el router a fast api 
+
+app.include_router(deploy_model)
